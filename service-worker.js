@@ -1,4 +1,4 @@
-const CACHE = 'sunset-runner-v8';
+const CACHE = 'sunset-runner-v9';
 const ARQUIVOS = ['./index.html', './manifest.json', './mary.png', './vini.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (evento) => {
   self.skipWaiting();

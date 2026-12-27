@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2b1055">
 <style>
-  *{box-sizing:border-box} body{margin:0;min-height:100vh;background:#2b1055;font-family:system-ui,sans-serif;color:#fff;text-align:center;padding:14px}
+  *{box-sizing:border-box} body{margin:0;min-height:100dvh;background:#2b1055;font-family:system-ui,sans-serif;color:#fff;text-align:center;padding:8px}
   h1{margin:4px 0} #placar{font-size:20px;font-weight:700;margin:8px}
-  #cena{width:min(430px,100%);height:520px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.4)}
+  #cena{width:100%;height:calc(100dvh - 190px);min-height:520px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.4)}
   button{border:0;border-radius:999px;padding:12px 16px;margin:6px 3px;font-size:16px;background:#ffd166;color:#3a1c5c;font-weight:700;cursor:pointer}
   .personagens img{width:76px;height:96px;object-fit:cover;object-position:top;border-radius:14px;vertical-align:middle}
   .personagens button{background:rgba(255,255,255,.16);color:#fff;border:3px solid transparent}
@@ -36,6 +36,7 @@
   camera.position.set(0, 4.2, 7.5);
   camera.lookAt(0, 1.4, -8);
   const renderizador = new THREE.WebGLRenderer({antialias:true});
+  renderizador.setPixelRatio(Math.min(window.devicePixelRatio, 3));
   renderizador.setSize(cenaEl.clientWidth, cenaEl.clientHeight);
   cenaEl.append(renderizador.domElement);
   cena.add(new THREE.AmbientLight(0xffffff, .85));
@@ -79,17 +80,17 @@
         if (dados.data[i] < 35 && dados.data[i+1] < 35 && dados.data[i+2] < 35) dados.data[i+3] = 0;
       }
       ctx.putImageData(dados, 0, 0);
-      aoCarregar(new THREE.CanvasTexture(canvas));
+      const tex = new THREE.CanvasTexture(canvas); tex.anisotropy = renderizador.capabilities.getMaxAnisotropy(); aoCarregar(tex);
     };
     img.src = src;
   }
   let texturaPersonagem = new THREE.Texture();
   const personagem = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.75, 2.45),
+    new THREE.PlaneGeometry(2.15, 3.0),
     new THREE.MeshBasicMaterial({map:texturaPersonagem, transparent:true, side:THREE.DoubleSide})
   );
   texturaSemFundo('mary.png', (tex) => { personagem.material.map = tex; personagem.material.needsUpdate = true; });
-  personagem.position.set(0, 1.22, 0);
+  personagem.position.set(0, 1.5, 0);
   cena.add(personagem);
   document.querySelectorAll('.personagens button').forEach(botao => {
     botao.addEventListener('click', () => {
@@ -141,14 +142,14 @@
     personagem.position.x += (pistaAtual * 2.5 - personagem.position.x) * .22;
     if (pulando){
       pulando += .055;
-      personagem.position.y = 1.22 + Math.sin(Math.min(pulando, Math.PI)) * 1.25;
-      if (pulando >= Math.PI){ pulando = 0; personagem.position.y = 1.22; }
+      personagem.position.y = 1.5 + Math.sin(Math.min(pulando, Math.PI)) * 1.25;
+      if (pulando >= Math.PI){ pulando = 0; personagem.position.y = 1.5; }
     }
     if (deslizando){
       deslizando += .045;
       personagem.scale.y = .58;
       personagem.position.y = .72;
-      if (deslizando >= 1){ deslizando = 0; personagem.scale.y = 1; personagem.position.y = 1.22; }
+      if (deslizando >= 1){ deslizando = 0; personagem.scale.y = 1; personagem.position.y = 1.5; }
     }
     if (jogando){
       if (tempo - ultimoItem > 780){ criarItem(); ultimoItem = tempo; }

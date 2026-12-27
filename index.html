@@ -20,8 +20,8 @@
 <body>
 <h1>🌇 Sunset Runner 3D</h1>
 <div class="personagens">
-  <button type="button" data-img="Mary.jpg" class="escolhido"><img src="Mary.jpg" alt=""> Mary</button>
-  <button type="button" data-img="Vini.jpg"><img src="Vini.jpg" alt=""> Vini</button>
+  <button type="button" data-img="mary.jpg" class="escolhido"><img src="mary.jpg" alt=""> Mary</button>
+  <button type="button" data-img="vini.jpg"><img src="vini.jpg" alt=""> Vini</button>
 </div>
 <div id="placar">🪙 0 moedinhas</div>
 <div id="cena"></div>
@@ -67,20 +67,35 @@
     predio.position.set(lado * (5.6 + Math.random() * 1.6), altura / 2, 2 - i * 3.4);
     cena.add(predio);
   }
-  const carregador = new THREE.TextureLoader();
-  let texturaPersonagem = carregador.load('mary.jpg');
+  function texturaSemFundo(src, aoCarregar){
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width; canvas.height = img.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const dados = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < dados.data.length; i += 4){
+        if (dados.data[i] < 35 && dados.data[i+1] < 35 && dados.data[i+2] < 35) dados.data[i+3] = 0;
+      }
+      ctx.putImageData(dados, 0, 0);
+      aoCarregar(new THREE.CanvasTexture(canvas));
+    };
+    img.src = src;
+  }
+  let texturaPersonagem = new THREE.Texture();
   const personagem = new THREE.Mesh(
     new THREE.PlaneGeometry(1.75, 2.45),
     new THREE.MeshBasicMaterial({map:texturaPersonagem, transparent:true, side:THREE.DoubleSide})
   );
+  texturaSemFundo('mary.jpg', (tex) => { personagem.material.map = tex; personagem.material.needsUpdate = true; });
   personagem.position.set(0, 1.22, 0);
   cena.add(personagem);
   document.querySelectorAll('.personagens button').forEach(botao => {
     botao.addEventListener('click', () => {
       document.querySelectorAll('.personagens button').forEach(b => b.classList.remove('escolhido'));
       botao.classList.add('escolhido');
-      personagem.material.map = carregador.load(botao.dataset.img);
-      personagem.material.needsUpdate = true;
+      texturaSemFundo(botao.dataset.img, (tex) => { personagem.material.map = tex; personagem.material.needsUpdate = true; });
     });
   });
   let pistaAtual = 0, moedas = 0, jogando = false, velocidade = .16, pulando = 0, deslizando = 0, itens = [];
@@ -171,4 +186,5 @@
 </script>
 </body>
 </html>
+
 

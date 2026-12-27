@@ -68,7 +68,7 @@
     cena.add(predio);
   }
   const carregador = new THREE.TextureLoader();
-  let texturaPersonagem = carregador.load('Mary.jpg');
+  let texturaPersonagem = carregador.load('mary.jpg');
   const personagem = new THREE.Mesh(
     new THREE.PlaneGeometry(1.75, 2.45),
     new THREE.MeshBasicMaterial({map:texturaPersonagem, transparent:true, side:THREE.DoubleSide})

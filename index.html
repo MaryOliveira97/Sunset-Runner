@@ -23,7 +23,7 @@
   <button type="button" data-img="mary.png" class="escolhido"><img src="mary.png" alt=""> Mary</button>
   <button type="button" data-img="vini.png"><img src="vini.png" alt=""> Vini</button>
 </div>
-<div id="placar">🪙 0 moedinhas</div>
+<div id="placar">💛 0 coraçõezinhos</div>
 <div id="cena"></div>
 <p><small>Deslize o dedo: lados trocam de pista, pra cima pula, pra baixo desliza.</small></p>
 <button type="button" id="comecar">▶️ Começar</button>
@@ -123,17 +123,26 @@
   });
   function criarItem(){
     const moeda = Math.random() < .62;
-    const item = moeda
-      ? new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, .09, 28), new THREE.MeshStandardMaterial({color:0xffc400, emissive:0xcc8800, emissiveIntensity:.55, metalness:.35, roughness:.3}))
-      : new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, .5), new THREE.MeshStandardMaterial({color:0xd64545}));
+    let item;
+    if (moeda){
+      const forma = new THREE.Shape();
+      forma.moveTo(0, .35);
+      forma.bezierCurveTo(0, .55, -.45, .55, -.45, .25);
+      forma.bezierCurveTo(-.45, 0, 0, -.25, 0, -.5);
+      forma.bezierCurveTo(0, -.25, .45, 0, .45, .25);
+      forma.bezierCurveTo(.45, .55, 0, .55, 0, .35);
+      item = new THREE.Mesh(new THREE.ExtrudeGeometry(forma, {depth:.12, bevelEnabled:true, bevelSize:.04, bevelThickness:.04}), new THREE.MeshStandardMaterial({color:0xffc400, emissive:0xcc8800, emissiveIntensity:.6, metalness:.3, roughness:.3}));
+    } else {
+      item = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, .5), new THREE.MeshStandardMaterial({color:0xd64545}));
+    }
     item.position.set((Math.floor(Math.random() * 3) - 1) * 2.5, moeda ? 1 : .55, -42);
-    item.userData = {moeda}; if (moeda) item.rotation.x = Math.PI / 2;
+    item.userData = {moeda};
     cena.add(item);
     itens.push(item);
   }
   function fim(){
     jogando = false;
-    placar.textContent = `💥 Bateu! Você pegou ${moedas} moedinhas`;
+    placar.textContent = `💥 Bateu! Você pegou ${moedas} coraçõezinhos`;
     document.querySelector('#comecar').textContent = '▶️ Jogar de novo';
   }
   let ultimoItem = 0;
@@ -162,7 +171,7 @@
         if (perto && mesmaPista){
           if (item.userData.moeda){
             moedas++;
-            placar.textContent = `🪙 ${moedas} moedinhas`;
+            placar.textContent = `💛 ${moedas} coraçõezinhos`;
             cena.remove(item);
             return false;
           }
@@ -178,7 +187,7 @@
   document.querySelector('#comecar').addEventListener('click', () => {
     itens.forEach(item => cena.remove(item));
     itens = []; moedas = 0; velocidade = .16; pistaAtual = 0;
-    placar.textContent = '🪙 0 moedinhas';
+    placar.textContent = '💛 0 coraçõezinhos';
     jogando = true;
   });
 </script>

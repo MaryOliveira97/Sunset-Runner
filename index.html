@@ -20,8 +20,8 @@
 <body>
 <h1>🌇 Sunset Runner 3D</h1>
 <div class="personagens">
-  <button type="button" data-img="mary.png" class="escolhido"><img src="mary.png" alt="Mary"> Mary</button>
-  <button type="button" data-img="vini.png"><img src="vini.png" alt="Vini"> Vini</button>
+  <button type="button" data-img="Mary.jpg" class="escolhido"><img src="Mary.jpg" alt="Mary"> Mary</button>
+  <button type="button" data-img="Vini.jpg"><img src="Vini.jpg" alt="Vini"> Vini</button>
 </div>
 <div id="placar">🪙 0 moedinhas</div>
 <div id="cena"></div>
@@ -68,7 +68,7 @@
     cena.add(predio);
   }
   const carregador = new THREE.TextureLoader();
-  let texturaPersonagem = carregador.load('mary.png');
+  let texturaPersonagem = carregador.load('Mary.jpg');
   const personagem = new THREE.Mesh(
     new THREE.PlaneGeometry(1.75, 2.45),
     new THREE.MeshBasicMaterial({map:texturaPersonagem, transparent:true, side:THREE.DoubleSide})
@@ -171,3 +171,4 @@
 </script>
 </body>
 </html>
+

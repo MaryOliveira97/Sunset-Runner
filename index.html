@@ -140,9 +140,21 @@
       forma.bezierCurveTo(.65, .8, 0, .8, 0, .5);
       item = new THREE.Mesh(new THREE.ExtrudeGeometry(forma, {depth:.12, bevelEnabled:true, bevelSize:.04, bevelThickness:.04}), new THREE.MeshStandardMaterial({color:0xffc400, emissive:0xcc8800, emissiveIntensity:.6, metalness:.3, roughness:.3}));
     } else {
-      item = deslizarObstaculo ? new THREE.Mesh(new THREE.BoxGeometry(2.0, .7, .6), new THREE.MeshStandardMaterial({color:0x7b2d8b})) : new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.6, .6), new THREE.MeshStandardMaterial({color:0xd64545}));
+      if (deslizarObstaculo){
+        item = new THREE.Group();
+        const barra = new THREE.Mesh(new THREE.BoxGeometry(2.0, .7, .6), new THREE.MeshStandardMaterial({color:0x7b2d8b}));
+        barra.position.y = 2.6;
+        item.add(barra);
+        [-.9, .9].forEach(x => {
+          const poste = new THREE.Mesh(new THREE.BoxGeometry(.18, 2.6, .3), new THREE.MeshStandardMaterial({color:0x5b2a86}));
+          poste.position.set(x, 1.3, 0);
+          item.add(poste);
+        });
+      } else {
+        item = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.6, .6), new THREE.MeshStandardMaterial({color:0xd64545}));
+      }
     }
-    item.position.set((Math.floor(Math.random() * 3) - 1) * 2.5, moeda ? 1.2 : (deslizarObstaculo ? 2.6 : .8), -42);
+    item.position.set((Math.floor(Math.random() * 3) - 1) * 2.5, moeda ? 1.2 : (deslizarObstaculo ? 0 : .8), -42);
     item.userData = {moeda, deslizarObstaculo};
     cena.add(item);
     itens.push(item);

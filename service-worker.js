@@ -1,5 +1,5 @@
-const CACHE = 'sunset-runner-v1';
-const ARQUIVOS = ['./index.html', './manifest.json', './mary.png', './vini.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'sunset-runner-v2';
+const ARQUIVOS = ['./index.html', './manifest.json', './mary.jpg', './vini.jpg', './icon-512.jpg'];
 self.addEventListener('install', (evento) => {
   self.skipWaiting();
   evento.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ARQUIVOS)));
@@ -10,3 +10,4 @@ self.addEventListener('activate', (evento) => {
 self.addEventListener('fetch', (evento) => {
   evento.respondWith(fetch(evento.request).catch(() => caches.match(evento.request)));
 });
+

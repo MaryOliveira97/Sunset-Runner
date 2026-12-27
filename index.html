@@ -124,10 +124,10 @@
   function criarItem(){
     const moeda = Math.random() < .62;
     const item = moeda
-      ? new THREE.Mesh(new THREE.TorusGeometry(.34, .13, 12, 28), new THREE.MeshStandardMaterial({color:0xffd700, metalness:.7, roughness:.25}))
+      ? new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, .09, 28), new THREE.MeshStandardMaterial({color:0xffc400, emissive:0xcc8800, emissiveIntensity:.55, metalness:.35, roughness:.3}))
       : new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, .5), new THREE.MeshStandardMaterial({color:0xd64545}));
     item.position.set((Math.floor(Math.random() * 3) - 1) * 2.5, moeda ? 1 : .55, -42);
-    item.userData = {moeda};
+    item.userData = {moeda}; if (moeda) item.rotation.x = Math.PI / 2;
     cena.add(item);
     itens.push(item);
   }

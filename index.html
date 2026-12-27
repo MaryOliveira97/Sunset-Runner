@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2b1055">
 <style>
-  *{box-sizing:border-box} body{margin:0;min-height:100dvh;background:#2b1055;font-family:system-ui,sans-serif;color:#fff;text-align:center;padding:8px}
+  *{box-sizing:border-box} body{margin:0;height:100dvh;overflow:hidden;background:#2b1055;font-family:system-ui,sans-serif;color:#fff;text-align:center}
   h1{margin:4px 0} #placar{font-size:20px;font-weight:700;margin:8px}
-  #cena canvas{display:block;width:100%!important;height:100%!important} #cena{width:100%;height:calc(100dvh - 190px);min-height:520px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.4)}
+  #cena canvas{display:block;width:100%!important;height:100%!important} #cena{position:fixed;inset:0;width:100%;height:100dvh} h1,.personagens,#placar,p,#comecar{position:relative;z-index:2} #comecar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px} p{position:fixed;left:0;right:0;bottom:72px;margin:0}
   button{border:0;border-radius:999px;padding:12px 16px;margin:6px 3px;font-size:16px;background:#ffd166;color:#3a1c5c;font-weight:700;cursor:pointer}
   .personagens img{width:76px;height:96px;object-fit:cover;object-position:top;border-radius:14px;vertical-align:middle}
   .personagens button{background:rgba(255,255,255,.16);color:#fff;border:3px solid transparent}
@@ -86,11 +86,11 @@
   }
   let texturaPersonagem = new THREE.Texture();
   const personagem = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.15, 3.0),
+    new THREE.PlaneGeometry(2.6, 3.6),
     new THREE.MeshBasicMaterial({map:texturaPersonagem, transparent:true, side:THREE.DoubleSide})
   );
   texturaSemFundo('mary.png', (tex) => { personagem.material.map = tex; personagem.material.needsUpdate = true; });
-  personagem.position.set(0, 1.5, 0);
+  personagem.position.set(0, 1.8, 0);
   cena.add(personagem);
   document.querySelectorAll('.personagens button').forEach(botao => {
     botao.addEventListener('click', () => {
@@ -142,14 +142,14 @@
     personagem.position.x += (pistaAtual * 2.5 - personagem.position.x) * .22;
     if (pulando){
       pulando += .055;
-      personagem.position.y = 1.5 + Math.sin(Math.min(pulando, Math.PI)) * 1.25;
-      if (pulando >= Math.PI){ pulando = 0; personagem.position.y = 1.5; }
+      personagem.position.y = 1.8 + Math.sin(Math.min(pulando, Math.PI)) * 1.25;
+      if (pulando >= Math.PI){ pulando = 0; personagem.position.y = 1.8; }
     }
     if (deslizando){
       deslizando += .045;
       personagem.scale.y = .58;
       personagem.position.y = .72;
-      if (deslizando >= 1){ deslizando = 0; personagem.scale.y = 1; personagem.position.y = 1.5; }
+      if (deslizando >= 1){ deslizando = 0; personagem.scale.y = 1; personagem.position.y = 1.8; }
     }
     if (jogando){
       if (tempo - ultimoItem > 780){ criarItem(); ultimoItem = tempo; }

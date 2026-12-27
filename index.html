@@ -20,8 +20,8 @@
 <body>
 <h1>🌇 Sunset Runner 3D</h1>
 <div class="personagens">
-  <button type="button" data-img="mary.jpg" class="escolhido"><img src="mary.jpg" alt=""> Mary</button>
-  <button type="button" data-img="vini.jpg"><img src="vini.jpg" alt=""> Vini</button>
+  <button type="button" data-img="mary.png" class="escolhido"><img src="mary.png" alt=""> Mary</button>
+  <button type="button" data-img="vini.png"><img src="vini.png" alt=""> Vini</button>
 </div>
 <div id="placar">🪙 0 moedinhas</div>
 <div id="cena"></div>
@@ -88,7 +88,7 @@
     new THREE.PlaneGeometry(1.75, 2.45),
     new THREE.MeshBasicMaterial({map:texturaPersonagem, transparent:true, side:THREE.DoubleSide})
   );
-  texturaSemFundo('mary.jpg', (tex) => { personagem.material.map = tex; personagem.material.needsUpdate = true; });
+  texturaSemFundo('mary.png', (tex) => { personagem.material.map = tex; personagem.material.needsUpdate = true; });
   personagem.position.set(0, 1.22, 0);
   cena.add(personagem);
   document.querySelectorAll('.personagens button').forEach(botao => {
@@ -186,5 +186,3 @@
 </script>
 </body>
 </html>
-
-
